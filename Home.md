@@ -14,7 +14,7 @@ $ pip install ./
 ```
 
 ## Prerequisiti
-Per il corretto funzionamento di ipwb deve essere installato e in funzione IPFS daemon. Per l'istallazione di IPFS vedere la pagina dedicata.
+Per il corretto funzionamento di ipwb deve essere installato e in funzione IPFS daemon. Per l'istallazione di IPFS vedere la [pagina ufficiale](https://docs.ipfs.tech/install/).
 
 Una volta installato IPFS sul proprio dispositivo per avviare il programma eseguire:
 ```
@@ -70,7 +70,7 @@ Il container avvia un'istanza IPFS daemon, esegue l'inidicizzazione di un file W
 
 Per indicizzare e riprodurre file WARC custoditi localmente è necessario eseguire all'interno del container il muonting della cartella in cui sono contenuti tramite il parametro -v (o --volume) insieme ai relativi comandi. L'immagine Docker fa riferimento alla cartella di defualt `/data` in cui sono riportate le cartelle `warc`, `cdxj` e `ipfs`. Per passare i propri file WARC è sufficiente eseguire il muont della relativa cartella all'interno della directory `warc`.
 
-Per la documentazione completa sull'utilizzo di Docker si rimanda al repository ufficiale.
+Per la documentazione completa sull'utilizzo di Docker si rimanda al [repository ufficiale](https://github.com/oduwsdl/ipwb#using-docker).
 
 ## Elenco comandi
 La lista di tutti i comandi supportati dal programma può essere ottenuta per mezzo del parametro `-h` oppure `--help`:
