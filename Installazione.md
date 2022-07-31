@@ -13,7 +13,7 @@ $ cd ipwb
 $ pip install ./
 ```
 
-### Prerequisiti
+## Prerequisiti
 Per il corretto funzionamento di ipwb deve essere installato e in funzione IPFS daemon. Per l'istallazione di IPFS vedere la pagina dedicata.
 
 Una volta installato IPFS sul proprio dispositivo per avviare il programma eseguire:
