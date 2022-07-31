@@ -1,6 +1,6 @@
 ## Installazione
 
-InterPlanetary Wayback (ipwb) utilizza Python 3.7+. In alternativa è disponibile l'immagine Docker (vedi Sezione dedicata).
+InterPlanetary Wayback (ipwb) utilizza Python 3.7+. In alternativa è disponibile l'immagine Docker (vedi [Sezione dedicata](https://github.com/logo94/IPFS-Wayback/wiki#utilizzo-tramite-docker)).
 
 L'installazione tradizionale può essere effettuata per mezzo del comando pip:
 ```
