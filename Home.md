@@ -36,4 +36,48 @@ Tramite l’utilizzo di una specifica chiave, IPFS permette ai nodi di comunicar
 In Italia sono presenti 6852 biblioteche di enti territoriali, 1316 biblioteche di Università statali e 46 biblioteche pubbliche statali del Ministero della Cultura. L’impiego di anche solo un dispositivo per struttura permetterebbe la costituzione di una rete di oltre 8000 nodi la cui affidabilità sarebbe garantita dal proprio mandato istituzionale.  
 
 Il modello proposto permette quindi la realizzazione di un sistema di conservazione distribuito tra biblioteche per la conservazione permanente del patrimonio culturale nativo digitale, se non come sistema di conservazione principale, come sistema di backup da utilizzare in parallelo ai sistemi già in uso. IPFS non richiede investimenti di natura infrastrutturale e permette l'impiego dell’apparecchiatura già in uso o addirittura di riciclare quella considerata obsoleta. 
+
 Il punto nevralgico rimane l’adozione, maggiore sarà il numero di nodi maggiore saranno efficienza e resilienza della rete.
+
+
+Per il suo funzionamento InterPlanetary Wayback dispone di due script: [indexer.py](https://github.com/logo94/IPFS-Wayback/wiki#indicizzazione) e [replay.py](https://github.com/logo94/IPFS-Wayback/wiki#replay).
+
+### Indexer.py
+
+Lo script indexer.py permette di estrarre direttamente dal WARC Store (archivio locale di file .warc) un record WARC alla volta, divide HTTP header e HTTP payload dei record WARC e carica le due parti all’interno della rete IPFS.
+ 
+Al momento dell’upload nella rete i file vengono suddivisi in blocchi di dati, a ciascuno dei quali viene attribuito un codice identificativo univoco, desunto direttamente dal proprio contenuto, che prende il nome di Content Identifier (o CID).
+
+![image](https://github.com/logo94/IPFS-Wayback/blob/master/docs/IPFS-upload.png)
+
+Una volta caricati i file WARC all’interno di IPFS e ottenuti i CIDs di HTTP Header e HTTP Payload di ogni risorsa, viene generato un file CDXJ contenente i metadati necessari per recuperare e riprodurre il contenuto. 
+
+Un record CDXJ appare quindi come:
+
+![image](https://github.com/logo94/IPFS-Wayback/blob/master/docs/CDXJ-example.png)
+
+### Replay.py
+
+Replay.py è la componente di InterPlanetary Wayback che si occupa del recupero e della riproduzione dei file WARC attraverso web browser; gli utenti possono accedere alle risorse archiviate per mezzo del loro URL che può essere inserito direttamente all’interno della maschera di ricerca della Wayback Machine (vedi immagine): 
+
+![image](https://github.com/logo94/IPFS-Wayback/blob/master/docs/browser-snapshot.png)
+
+In seguito ad una richiesta il software interroga l’indice CDXJ all’interno del quale sono contenuti i CIDs di HTTP header e HTTP payload della risorsa desiderata, vengono interrogati i nodi della rete IPFS per ottenere i contenuti desiderati, una volta ottenuti  replay.py ricompone il file WARC e ne riproduce il contenuto.
+
+L’intero processo di funzionamento di ipwb può essere rappresentato con il seguente schema:
+
+![image](https://github.com/logo94/IPFS-Wayback/blob/master/docs/diagram_72.png)
+
+in cui i numeri in rosso rappresentano il processo di inserimento e indicizzazione:
+1. Indexer.py estrae HTTP header e payload delle risorse web contenute in un file WARC;
+2. [3-4-5] HTTP header e HTTP payload vengono caricati all’interno della rete IPFS, il processo porta alla generazione dei CIDs corrispettivi;
+
+6. Viene generato un indice CDXJ che riporta le coppie di CID relativi a HTTP header e HTTP payload di ogni risorsa insieme ad altre informazioni per il recupero e il replay; 
+
+mentre i numeri in blu mostrano il processo di recupero e replay dei contenuti:
+1. L’utente richiede un contenuto attraverso il suo URL;
+2. Replay.py interroga l’indice CDXJ per sapere quali CID sono necessari per ricomporre il contenuto richiesto;
+3. Vengono individuati i CIDs di HTTP header e HTTP payload della risorsa richiesta;
+4. [5-6-7] il software inoltra una richiesta alla rete per ottenere i contenuti desiderati; i nodi in possesso di quei contenuti inviano i dati al nodo che ha eseguito la richiesta;
+
+8. HTTP header e HTTP payload vengono riassemblati e riprodotti tramite Wayback Machine.
