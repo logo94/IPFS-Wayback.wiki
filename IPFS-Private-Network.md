@@ -9,6 +9,16 @@ Per l’inizializzazione di una rete privata sono possibili due strategie:
 * distribuzione di un file swarm.key, tutti i nodi in possesso del file si auto connettono alla rete privata;
 * utilizzo di nodi che fanno parte della rete privata come bootstrap per i nuovi nodi (questa opzione richiede l'utilizzo della riga di comando oppure la modifica del codice di IPFS);
 
+## IPFS Cluster ##
+
+IPFS-Cluster deamon è un software che lavora in parallelo a IPFS deamon. Le due entità hanno PeerIDs, porte e API endpoints differenti.
+
+Il software IPFS-Cluster lavora attraverso tre files binari:
+* ipfs-cluster-service: esegue un Cluster peer (simile a IPFS deamon) usando una preconfigurazione dati e salvando alcune informazioni all’interno del disco locale;
+* ipfs-cluster-ctl è utilizzato per comunicare con gli altri Cluster peers compiendo azioni come aggiungere ‘pin’ ai CIDs condivisi nel Cluster;
+* ipfs-cluster-follow: permette di seguire un altro Cluster peer, può quindi sostituire ipfs-cluster-service sommando alcune funzioni service e ctl.
+
+IPFS Cluster deamon permette quindi ad ogni peer di duplicare, distribuire e tracciare in modo controllato i pinset a livello locale e i nodi possono essere inizializzati in modo tale che non entrino mai in contatto con la rete esterna, in questo modo è possibile creare un ambiente privato sin dall’origine.
 
 
 ## IPFS Gateway ##
